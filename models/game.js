@@ -1,0 +1,24 @@
+const mongoose = require('mongoose')
+
+const gameSchema = new mongoose.Schema({
+    title : {
+        type: String,
+        required: true,
+    },
+    year : {
+        type: Number,
+        required: true,
+    },
+    rating : {
+        type: Number,
+        required: true 
+    }, 
+    image : {
+        type: String,
+        default: 'images/games-placeholder.jpg',
+    },
+}, {timestamps: true})
+
+const Game = mongoose.model('Game', gameSchema)
+
+module.exports = Game

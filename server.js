@@ -13,6 +13,7 @@ const { MongoStore } = require('connect-mongo')
 const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
+const gameCtrl = require('./controllers/games')
 
 
 // ---------- MONGODB CONNECTION ------------- //
@@ -48,6 +49,18 @@ app.get('/auth/signin', authCtrl.showSignInForm)
 app.post('/auth/signin', authCtrl.signIn)
 app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
+
+// Games Routes
+// Route for NEW GAME FORM (GET)
+app.get('/games/new', gameCtrl.showNewForm)
+// Route for POST GAME to CREAETE IT
+app.post('/games', gameCtrl.create)
+// Route for SHOW ALL GAMES (INDEX)
+app.get('/games', gameCtrl.index)
+// ROUTE FOR SHOW ONE GAME (SHOW)
+// ROUTE FOR EDIT FORM (GET)
+// ROUTE FOR UPDATE (POST)
+// ROUTE FOR DELETE
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000
