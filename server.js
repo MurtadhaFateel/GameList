@@ -58,6 +58,7 @@ app.post('/games', gameCtrl.create)
 // Route for SHOW ALL GAMES (INDEX)
 app.get('/games', gameCtrl.index)
 // ROUTE FOR SHOW ONE GAME (SHOW)
+app.get('/games/:gameId', gameCtrl.show)
 // ROUTE FOR EDIT FORM (GET)
 // ROUTE FOR UPDATE (POST)
 // ROUTE FOR DELETE

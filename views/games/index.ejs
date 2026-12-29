@@ -1,0 +1,26 @@
+<%- include('../partials/head') %>
+
+<body>
+<%- include('../partials/nav') %>
+    <main>
+        <h1>All Games</h1>
+
+        <% if(games.length === 0) { %>
+            <p>No games yet.</p>
+        <%} %>
+
+        <div class="games">
+            <% games.forEach((game) => { %>
+                <article class="game-card">
+                    <img src="<%= game.image %>" alt="game-image">
+                    <h2><%= game.title %></h2>
+                    <p><%= game.year %></p>
+                    <p><%= game.rating %></p>
+                    <a href="/games/<%= games._id %>" class="button">View Game</a>
+                </article>
+            <% }) %>
+        </div>
+    </main>
+
+</body>
+</html>

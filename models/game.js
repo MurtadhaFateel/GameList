@@ -11,11 +11,20 @@ const gameSchema = new mongoose.Schema({
     },
     rating : {
         type: Number,
-        required: true 
+        required: true,
     }, 
     image : {
         type: String,
         default: 'images/games-placeholder.jpg',
+    },
+    owner: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+    },
+    wishlistedByUser: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
     },
 }, {timestamps: true})
 
