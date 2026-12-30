@@ -1,0 +1,16 @@
+<nav>
+    <a href="/" class="brand">Game List</a>
+
+    <div class="nav-links">
+        <% if(user) { %>
+            <a href="/games/new">Add Game</a>
+            <a href="/dashboard">View Dashboard</a>
+            <form action="/auth/signout?_method=DELETE" method="POST">
+                <button type="submit">Sign Out</button>
+            </form>
+        <% } else { %>
+            <a href="/auth/signup/">Sign Up</a>
+            <a href="/auth/signin">Sign In</a>
+        <% } %>
+    </div>
+</nav>
