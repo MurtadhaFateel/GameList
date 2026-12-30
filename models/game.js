@@ -22,10 +22,10 @@ const gameSchema = new mongoose.Schema({
         ref: 'User',
         required: true,
     },
-    wishlistedByUser: {
+    wishlistedByUser: [{
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
-    },
+    }],
 }, {timestamps: true})
 
 const Game = mongoose.model('Game', gameSchema)

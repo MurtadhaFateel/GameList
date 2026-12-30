@@ -1,22 +1,38 @@
 const Game = require('../models/game')
 
+//INDEX
 const index = async (req, res) => {
     const foundGames = await Game.find()
+    //LOG
     console.log(foundGames)
     res.render('games/index.ejs', { games: foundGames })
 }
 
+//SHOW NEW FORM
 const showNewForm = (req, res) => {
     res.render('games/new.ejs')
 }
 
+//CREATE
 const create = async (req, res) => {
+    if(req.body.image === '') {
+        delete req.body.image
+    }
+
+    req.body.owner = req.session.user._id
+    //LOG
+    console.log(req.body)
+
     const createdGame = await Game.create(req.body)
+    //LOG
+    console.log(createdGame)
     res.redirect('/games')
 }
 
+//SHOW - Not Completed
 const show = async (req, res) => {
     const foundGame = await Game.findById(req.params.gameId).populate('owner', 'username')
+    //LOG
     console.log(foundGame)
     if(!foundGame) {
         return res.render('error.ejs', {message: 'Game not found'})
@@ -28,10 +44,51 @@ const show = async (req, res) => {
         userHasWishlisted = foundGame.wishlistedByUser.includes(req.session.user._id)
     }
 
+    //LOG
+    console.log(foundGame)
     res.render('games/show.ejs', {
         game: foundGame,
         userHasWishlisted: userHasWishlisted,
     })
+}
+
+//EDIT
+const edit = async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId)
+    if(!foundGame.owner.equals(req.session.user._id)){
+        return res.render('error.ejs', {message: 'Only the owner can do this'})
+    }
+    res.render('games/edit.ejs', {game: foundGame})
+}
+
+//UPDATE
+
+//DELETE
+
+//WISHLIST
+const wishlist = async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId)
+    if(!foundGame) {
+        res.render('error.ejs', {message: 'Game not found'})
+    }
+
+    foundGame.wishlistedByUser.addToSet(req.session.user._id)
+    await foundGame.save()
+
+    res.redirect(`/games/${req.params.gameId}`)
+}
+
+//UNWISHLIST
+const unwishlist = async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId)
+    if(!foundGame) {
+        res.render('error.ejs', {message: 'Game not found'})
+    }
+
+    foundGame.wishlistedByUser.pull(req.session.user._id)
+    await foundGame.save()
+
+    res.redirect(`/games/${req.params.gameId}`)
 }
 
 module.exports = {
@@ -39,5 +96,7 @@ module.exports = {
     showNewForm,
     create, 
     show,
-
+    edit,
+    wishlist,
+    unwishlist,
 }

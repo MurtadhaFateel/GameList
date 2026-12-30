@@ -51,17 +51,27 @@ app.delete('/auth/signout', authCtrl.signOut)
 app.get('/dashboard', isSignedIn, authCtrl.showDashboard)
 
 // Games Routes
-// Route for NEW GAME FORM (GET)
-app.get('/games/new', gameCtrl.showNewForm)
-// Route for POST GAME to CREAETE IT
-app.post('/games', gameCtrl.create)
 // Route for SHOW ALL GAMES (INDEX)
 app.get('/games', gameCtrl.index)
+// Route for NEW GAME FORM (GET)
+app.get('/games/new', isSignedIn, gameCtrl.showNewForm)
+// Route for POST GAME to CREAETE IT
+app.post('/games', isSignedIn, gameCtrl.create)
 // ROUTE FOR SHOW ONE GAME (SHOW)
 app.get('/games/:gameId', gameCtrl.show)
 // ROUTE FOR EDIT FORM (GET)
+app.get('/games/:gameId/edit', isSignedIn, gameCtrl.edit)
 // ROUTE FOR UPDATE (POST)
+
 // ROUTE FOR DELETE
+
+//WISHLIST Routes
+app.post('/games/:gameId/wishlist', isSignedIn, gameCtrl.wishlist)
+app.delete('/games/:gameId/wishlist', isSignedIn, gameCtrl.unwishlist)
+
+app.get('/*splat', (req, res) => {
+  res.render('error.ejs', {message: '404 page not found'})
+})
 
 // ------------ SERVER LISTENING ------------- //
 // Set the port from environment variable or default to 3000

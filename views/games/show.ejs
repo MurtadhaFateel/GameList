@@ -7,6 +7,36 @@
         <h2><%= game.title %></h2>
         <p><%= game.year %></p>
         <p><%= game.rating %></p>
+        <p>Game By: <%= game.owner.username %></p>
+
+        <% if(user && game.owner._id.equals(user._id)) { %>
+            <div class="actions">
+                <a href="/games/<%= game._id %>/edit" class="button">Edit</a>
+
+                <form action="/games/%= game._id %>?_method=DELETE" method="POST">
+                    <button type="submit" class="delete-button">Delete</button>
+                </form>
+            </div>
+        <% } %>
+
+        <p><%= game.wishlistedByUser.length %> Wishlist</p>
+        
+        <!-- not completed -->
+        <div class="action">
+            <% if(user) { %>
+                <% if(userHasWishlisted) { %>
+                    <form action="/games/<%= game._id %>/wishlist?_method=DELETE" method="POST">
+                        <button type="submit">Remove from Wishlist</button>
+                    </form>
+                <% } else { %>
+                    <form action="/games/<%= game._id %>/wishlist" method="POST">
+                        <button type="submit">Add to Wishlist</button>
+                    </form>
+                <% } %>
+            <% } else { %>
+                <p><a href="/auth/signin">Sign In</a>To wishlist this game.</p>
+            <% } %>
+        </div>
     </main>
 
 </body>
