@@ -3,6 +3,7 @@
 
     <div class="nav-links">
         <% if(user) { %>
+            <a href="/games">All Games</a>
             <a href="/games/new">Add Game</a>
             <a href="/dashboard">View Dashboard</a>
             <form action="/auth/signout?_method=DELETE" method="POST">

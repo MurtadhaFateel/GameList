@@ -3,7 +3,7 @@
 <body>
     <%- include('../partials/nav') %>
     <main>
-        <img src="<%= game.image %>" alt="game-image">
+        <img src="<%= game.image %>" alt="<%= game.title %>">
         <h2>Game Title: <%= game.title %></h2>
         <p>Year: <%= game.year %></p>
         <p>Rating: <%= game.rating %></p>
@@ -22,7 +22,7 @@
         <p><%= game.wishlistedByUser.length %> Wishlist</p>
         
         <!-- Wishlist -->
-        <div class="action">
+        <div class="actions">
             <% if(user) { %>
                 <% if(userHasWishlisted) { %>
                     <form action="/games/<%= game._id %>/wishlist?_method=DELETE" method="POST">
@@ -34,7 +34,7 @@
                     </form>
                 <% } %>
             <% } else { %>
-                <p><a href="/auth/signin">Sign In</a>To wishlist this game.</p>
+                <p><a href="/auth/signin">Sign In</a> To wishlist this game.</p>
             <% } %>
         </div>
     </main>

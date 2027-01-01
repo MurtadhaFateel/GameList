@@ -72,7 +72,6 @@ const signOut = (req, res) => {
     })
 }
 
-
 const showDashboard = async (req, res) => {
     const wishlistedGames = await Game.find({ wishlistedByUser: req.session.user._id })
     res.render('dashboard.ejs', { wishlistedGames: wishlistedGames })
