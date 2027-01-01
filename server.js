@@ -62,8 +62,9 @@ app.get('/games/:gameId', gameCtrl.show)
 // ROUTE FOR EDIT FORM (GET)
 app.get('/games/:gameId/edit', isSignedIn, gameCtrl.edit)
 // ROUTE FOR UPDATE (POST)
-
+app.put('/games/:gameId', isSignedIn, gameCtrl.update)
 // ROUTE FOR DELETE
+
 
 //WISHLIST Routes
 app.post('/games/:gameId/wishlist', isSignedIn, gameCtrl.wishlist)

@@ -2,6 +2,7 @@ const bcrypt = require('bcrypt')
 
 const User = require('../models/user')
 const Game = require('../models/game')
+const { wishlist } = require('./games')
 
 let home = (req, res) => {
     res.render('home.ejs')

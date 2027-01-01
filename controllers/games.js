@@ -1,5 +1,7 @@
 const Game = require('../models/game')
 
+//COMMENTS CONTROLLER
+
 //INDEX
 const index = async (req, res) => {
     const foundGames = await Game.find()
@@ -29,13 +31,13 @@ const create = async (req, res) => {
     res.redirect('/games')
 }
 
-//SHOW - Not Completed
+//SHOW 
 const show = async (req, res) => {
     const foundGame = await Game.findById(req.params.gameId).populate('owner', 'username')
     //LOG
     console.log(foundGame)
     if(!foundGame) {
-        return res.render('error.ejs', {message: 'Game not found'})
+        return res.render('error.ejs', { message: 'Game not found' })
     }
 
     let userHasWishlisted = false
@@ -55,13 +57,24 @@ const show = async (req, res) => {
 //EDIT
 const edit = async (req, res) => {
     const foundGame = await Game.findById(req.params.gameId)
-    if(!foundGame.owner.equals(req.session.user._id)){
-        return res.render('error.ejs', {message: 'Only the owner can do this'})
+    if(!foundGame.owner.equals(req.session.user._id)) {
+        return res.render('error.ejs', { message: 'Only the owner can do this' })
     }
     res.render('games/edit.ejs', {game: foundGame})
 }
 
 //UPDATE
+const update = async (req, res) => {
+    const foundGame = await Game.find(req.params.gameId)
+    if(!foundGame.owner.equals(req.session.user._id)) {
+        return res.render('error.ejs', { message: 'Only the owner can do this' })
+    }
+    
+    const updatedGame = await Game.findByIdAndUpdate(req.params.gameId, req.body, { runValidators: true })
+    //LOG
+    console.log(updatedGame)
+    res.redirect(`/games/${req.params.gameId}`)
+}
 
 //DELETE
 
@@ -69,7 +82,7 @@ const edit = async (req, res) => {
 const wishlist = async (req, res) => {
     const foundGame = await Game.findById(req.params.gameId)
     if(!foundGame) {
-        res.render('error.ejs', {message: 'Game not found'})
+        res.render('error.ejs', { message: 'Game not found' })
     }
 
     foundGame.wishlistedByUser.addToSet(req.session.user._id)
@@ -82,7 +95,7 @@ const wishlist = async (req, res) => {
 const unwishlist = async (req, res) => {
     const foundGame = await Game.findById(req.params.gameId)
     if(!foundGame) {
-        res.render('error.ejs', {message: 'Game not found'})
+        res.render('error.ejs', { message: 'Game not found' })
     }
 
     foundGame.wishlistedByUser.pull(req.session.user._id)
@@ -97,6 +110,7 @@ module.exports = {
     create, 
     show,
     edit,
+    update,
     wishlist,
     unwishlist,
 }

@@ -1,5 +1,7 @@
 const mongoose = require('mongoose')
 
+//COMMENTS SCHEMA
+
 const gameSchema = new mongoose.Schema({
     title : {
         type: String,
