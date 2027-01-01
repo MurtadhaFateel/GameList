@@ -13,9 +13,9 @@
             <% games.forEach((game) => { %>
                 <article class="game-card">
                     <img src="<%= game.image %>" alt="game-image">
-                    <h2><%= game.title %></h2>
-                    <p><%= game.year %></p>
-                    <p><%= game.rating %></p>
+                    <h2>Game Title: <%= game.title %></h2>
+                    <p>Year: <%= game.year %></p>
+                    <p>Rating: <%= game.rating %></p>
                     <a href="/games/<%= game._id %>" class="button">View Game</a>
                 </article>
             <% }) %>

@@ -4,9 +4,9 @@
     <%- include('../partials/nav') %>
     <main>
         <img src="<%= game.image %>" alt="game-image">
-        <h2><%= game.title %></h2>
-        <p><%= game.year %></p>
-        <p><%= game.rating %></p>
+        <h2>Game Title: <%= game.title %></h2>
+        <p>Year: <%= game.year %></p>
+        <p>Rating: <%= game.rating %></p>
         <p>Game By: <%= game.owner.username %></p>
 
         <% if(user && game.owner._id.equals(user._id)) { %>
