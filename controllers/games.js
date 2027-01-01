@@ -7,6 +7,7 @@ const index = async (req, res) => {
     const foundGames = await Game.find()
     //LOG
     console.log(foundGames)
+
     res.render('games/index.ejs', { games: foundGames })
 }
 
@@ -28,6 +29,7 @@ const create = async (req, res) => {
     const createdGame = await Game.create(req.body)
     //LOG
     console.log(createdGame)
+
     res.redirect('/games')
 }
 
@@ -48,6 +50,7 @@ const show = async (req, res) => {
 
     //LOG
     console.log(foundGame)
+
     res.render('games/show.ejs', {
         game: foundGame,
         userHasWishlisted: userHasWishlisted,
@@ -60,12 +63,13 @@ const edit = async (req, res) => {
     if(!foundGame.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this' })
     }
+
     res.render('games/edit.ejs', {game: foundGame})
 }
 
 //UPDATE
 const update = async (req, res) => {
-    const foundGame = await Game.find(req.params.gameId)
+    const foundGame = await Game.findById(req.params.gameId)
     if(!foundGame.owner.equals(req.session.user._id)) {
         return res.render('error.ejs', { message: 'Only the owner can do this' })
     }
@@ -73,10 +77,20 @@ const update = async (req, res) => {
     const updatedGame = await Game.findByIdAndUpdate(req.params.gameId, req.body, { runValidators: true })
     //LOG
     console.log(updatedGame)
+
     res.redirect(`/games/${req.params.gameId}`)
 }
 
 //DELETE
+const deleteGame = async (req, res) => {
+    const foundGame = await Game.findById(req.params.gameId)
+    if(!foundGame.owner.equals(req.session.user._id)) {
+        return res.render('error.ejs', { message: 'Only the owner can do this' })
+    }
+
+    await Game.findByIdAndDelete(req.params.gameId)
+    res.redirect('/games')
+}
 
 //WISHLIST
 const wishlist = async (req, res) => {
@@ -111,6 +125,7 @@ module.exports = {
     show,
     edit,
     update,
+    deleteGame,
     wishlist,
     unwishlist,
 }
