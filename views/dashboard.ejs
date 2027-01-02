@@ -4,8 +4,9 @@
     <%- include('./partials/nav') %>
 
     <main>
-        <h1><%= user.username %>'s Dashboard</h1>
-        <% if(wishlistedGames === 0) { %>
+        <!-- Private Wishlist -->
+        <h1><%= user.username %>'s Private Wishlist</h1>
+        <% if(wishlistedGames.length === 0) { %>
             No wishlisted games yet.
         <% } %>
 
