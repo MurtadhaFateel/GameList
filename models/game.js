@@ -1,6 +1,17 @@
 const mongoose = require('mongoose')
 
 //COMMENTS SCHEMA
+const commentsSchema = new mongoose.Schema({
+    text: {
+        type: String,
+        required: true,
+    },
+    author: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+    }, 
+}, { timestamps: true })
 
 const gameSchema = new mongoose.Schema({
     title : {
@@ -28,6 +39,7 @@ const gameSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User',
     }],
+    comments: [commentsSchema],
 }, {timestamps: true})
 
 const Game = mongoose.model('Game', gameSchema)

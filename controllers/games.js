@@ -117,6 +117,7 @@ const wishlist = async (req, res) => {
         return res.render('error.ejs', { message: 'Game not found' })
     }
 
+    //Add to wishetlist based on user
     foundGame.wishlistedByUser.addToSet(req.session.user._id)
     await foundGame.save()
 
@@ -130,6 +131,7 @@ const unwishlist = async (req, res) => {
         return res.render('error.ejs', { message: 'Game not found' })
     }
 
+    //Remove from wishlist based on user
     foundGame.wishlistedByUser.pull(req.session.user._id)
     await foundGame.save()
 

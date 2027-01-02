@@ -70,6 +70,8 @@ app.delete('/games/:gameId', isSignedIn, gameCtrl.deleteGame)
 app.post('/games/:gameId/wishlist', isSignedIn, gameCtrl.wishlist)
 app.delete('/games/:gameId/wishlist', isSignedIn, gameCtrl.unwishlist)
 
+//COMMENTS Routes
+
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', {message: '404 page not found'})
 })
