@@ -1,7 +1,5 @@
 const Game = require('../models/game')
 
-//COMMENTS CONTROLLER
-
 //INDEX
 const index = async (req, res) => {
     const foundGames = await Game.find()
@@ -42,7 +40,7 @@ const create = async (req, res) => {
 
 //SHOW 
 const show = async (req, res) => {
-    const foundGame = await Game.findById(req.params.gameId).populate('owner', 'username')
+    const foundGame = await Game.findById(req.params.gameId).populate('owner', 'username').populate('comments.author', 'username')
     //LOG
     console.log(foundGame)
     if(!foundGame) {

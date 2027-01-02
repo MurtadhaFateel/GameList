@@ -14,6 +14,7 @@ const isSignedIn = require('./middleware/is-signed-in')
 const passUserToView = require('./middleware/pass-user-to-view')
 const authCtrl = require('./controllers/auth')
 const gameCtrl = require('./controllers/games')
+const commentCtrl = require('./controllers/comments')
 
 
 // ---------- MONGODB CONNECTION ------------- //
@@ -71,6 +72,7 @@ app.post('/games/:gameId/wishlist', isSignedIn, gameCtrl.wishlist)
 app.delete('/games/:gameId/wishlist', isSignedIn, gameCtrl.unwishlist)
 
 //COMMENTS Routes
+app.post('/games/:gameId/comments', isSignedIn, commentCtrl.create)
 
 app.get('/*splat', (req, res) => {
   res.render('error.ejs', {message: '404 page not found'})
