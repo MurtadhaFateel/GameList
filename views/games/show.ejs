@@ -37,7 +37,31 @@
                 <p><a href="/auth/signin">Sign In</a> To wishlist this game.</p>
             <% } %>
         </div>
-    </main>
 
+        <section class="comments">
+            <h2>Comments</h2>
+
+            <% if(game.comments.length === 0) { %>
+                <p>No comments yet.</p>
+            <% } else { %>
+                <% game.comments.forEach((comment) => { %>
+                    <article class="comment">
+                        <p><%= comment.text %></p>
+                        <p>Comment by: <%= comment.author.username %></p>
+                    </article>
+                <% }) %>
+            <% } %>
+
+            <% if(user) { %>
+                <form action="/games/<%= game._id %>/comments" method="POST">
+                    <label for="text">Leave a comment: </label>
+                    <textarea name="text" required rows="3"></textarea>
+                    <button type="submit">Post Comment</button>
+                </form>
+            <% } else { %>
+                <p><a href="/auth/signin">Sign in</a> To leave a comment</p>
+            <% } %>
+        </section>
+    </main>
 </body>
 </html>
